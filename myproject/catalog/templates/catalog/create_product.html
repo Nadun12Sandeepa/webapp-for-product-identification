@@ -1,0 +1,40 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Add New Product{% endblock %}
+
+{% block content %}
+<h2>Add New Product</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div>
+        <label for="id_name">Product Name:</label>
+        {{ form.name }}
+    </div>
+    
+    <div>
+        <label for="id_ingredients">Ingredients:</label>
+        {{ form.ingredients }}
+    </div>
+    
+    <div>
+        <label for="id_create_date">Create Date:</label>
+        {{ form.create_date }}
+    </div>
+    
+    <div>
+        <label for="id_expire_date">Expire Date:</label>
+        {{ form.expire_date }}
+    </div>
+    
+    <div>
+        <label for="id_image">Product Image:</label>
+        {{ form.image }}
+    </div>
+
+    <button type="submit">Add Product</button>
+</form>
+
+<a href="{% url 'catalog:index' %}">Back to Home</a>
+{% endblock %}

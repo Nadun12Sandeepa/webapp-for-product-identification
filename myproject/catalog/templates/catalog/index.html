@@ -1,0 +1,19 @@
+{% extends "catalog/base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+  <h2>Products</h2>
+  {% for p in products %}
+    <div class="card">
+      <h3>{{ p.name }}</h3>
+      {% if p.image %}
+        <img class="product" src="{{ p.image.url }}" alt="{{ p.name }}">
+      {% endif %}
+      <p>Ingredients: {{ p.ingredients|linebreaksbr }}</p>
+      <p>Create: {{ p.create_date }} — Expire: {{ p.expire_date }}</p>
+      <p>Average rating: {{ p.average_rating|default:"No reviews" }}</p>
+      <a class="btn" href="{% url 'catalog:product_detail' p.pk %}">See Reviews</a>
+    </div>
+  {% empty %}
+    <p>No products yet. <a href="{% url 'catalog:create_product' %}">Add one</a>.</p>
+  {% endfor %}
+{% endblock %}

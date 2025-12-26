@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Catalog{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-css-reset/dist/reset.min.css">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 16px auto; padding: 8px; }
+    header { display:flex; justify-content:space-between; align-items:center; }
+    .card { border:1px solid #ddd; padding:12px; margin:8px 0; border-radius:8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .btn { padding:8px 12px; background:#1976d2; color:white; text-decoration:none; border-radius:6px; }
+    img.product { max-width:200px; height:auto; display:block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="{% url 'catalog:index' %}">Product Catalog</a></h1>
+    <nav>
+      <a class="btn" href="{% url 'catalog:create_product' %}">Add Product</a>
+      <a class="btn" href="{% url 'catalog:upload_detect' %}">Upload & Detect</a>
+    </nav>
+  </header>
+
+  {% if messages %}
+  <ul>
+    {% for m in messages %}
+      <li>{{ m }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <small>Made with Django + YOLOv8</small>
+  </footer>
+</body>
+</html>

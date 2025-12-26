@@ -1,0 +1,28 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+  <h2>{{ product.name }}</h2>
+  {% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width:300px;">
+  {% endif %}
+  <p><strong>Ingredients:</strong> {{ product.ingredients|linebreaksbr }}</p>
+  <p><strong>Create:</strong> {{ product.create_date }} <strong>Expire:</strong> {{ product.expire_date }}</p>
+  <p><strong>Average rating:</strong> {{ product.average_rating|default:"No reviews" }}</p>
+
+  <h3>Reviews</h3>
+  {% for rev in reviews %}
+    <div class="card">
+      <p><strong>{{ rev.reviewer_name }}</strong> — {{ rev.rating }}/5</p>
+      <p>{{ rev.text }}</p>
+      <small>{{ rev.created_at }}</small>
+    </div>
+  {% empty %}
+    <p>No reviews yet.</p>
+  {% endfor %}
+
+  <h3>Add a review</h3>
+  <form method="post" action="{% url 'catalog:add_review' product.pk %}">
+    {% csrf_token %}
+    {{ review_form.as_p }}
+    <button class="btn" type="submit">Submit Review</button>
+  </form>
+{% endblock %}

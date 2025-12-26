@@ -1,0 +1,31 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+<h2>Upload image to detect product</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Upload & Detect</button>
+</form>
+
+{% if uploaded_image_url %}
+  <h4>Uploaded image</h4>
+  <img src="{{ uploaded_image_url }}" style="max-width:300px;">
+{% endif %}
+
+{% if detected_name %}
+  <h3>Detected: "{{ detected_name }}"</h3>
+  {% if product %}
+    <p>Found product in database: <strong>{{ product.name }}</strong></p>
+    <a class="btn" href="{% url 'catalog:product_detail' product.pk %}">Open product</a>
+
+    <h4>Add review for detected product</h4>
+    <form method="post" action="{% url 'catalog:add_review' product.pk %}">
+      {% csrf_token %}
+      {{ review_form.as_p }}
+      <button class="btn" type="submit">Add Review</button>
+    </form>
+  {% else %}
+    <p>No exact product found for that detected name. You can <a href="{% url 'catalog:create_product' %}">create new product</a> using that name.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

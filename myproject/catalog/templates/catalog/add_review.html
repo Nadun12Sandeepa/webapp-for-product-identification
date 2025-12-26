@@ -1,0 +1,9 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+  <h2>Add review for {{ product.name }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Add</button>
+  </form>
+{% endblock %}
